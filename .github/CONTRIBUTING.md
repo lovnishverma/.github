@@ -1,72 +1,98 @@
 # Contributing Guidelines
 
-Thank you for your interest in contributing! 🎉  
-We welcome contributions of all kinds, including bug reports, feature requests, documentation improvements, and code changes.  
+Thank you for your interest in contributing! Whether you are reporting a bug, proposing a feature, improving documentation, or submitting code, your contributions are genuinely appreciated.
+
+By participating in any repository under `@lovnishverma`, you agree to abide by our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ---
 
-## 🛠 How to Contribute
+## Ways to Contribute
 
-1. **Fork** the repository.  
-2. **Create a new branch** for your work:  
+- **Report Bugs:** File clear, reproducible bug reports using the repository's issue templates.
+- **Suggest Enhancements:** Propose new features or workflow improvements with a clear use case.
+- **Improve Documentation:** Fix typos, clarify setup instructions, or add usage examples.
+- **Submit Code & Tests:** Pick up open issues, fix bugs, optimize performance, or expand test coverage.
+
+---
+
+## Development Workflow
+
+### 1. Fork & Clone
+
+1. Fork the target repository on GitHub and clone your fork locally:
    ```bash
-   git checkout -b feature/your-feature-name
-   ````
-
-3. **Make your changes** (code, docs, tests).
-4. **Commit** your changes with a clear message:
-
+   git clone https://github.com/<your-username>/<repo-name>.git
+   cd <repo-name>
+   ```
+2. Add the original repository as `upstream` so you can sync future updates:
    ```bash
-   git commit -m "feat: add new feature X"
+   git remote add upstream https://github.com/lovnishverma/<repo-name>.git
    ```
 
-   > Follow [Conventional Commits](https://www.conventionalcommits.org/) when possible (`feat`, `fix`, `docs`, `chore`, etc.).
-5. **Push** your branch:
+### 2. Sync & Create a Branch
 
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-6. **Open a Pull Request (PR)** from your fork to the main repository.
+Keep your local `main` branch current and create a descriptive feature or fix branch:
 
----
+```bash
+git checkout main
+git pull upstream main
+git checkout -b feat/your-feature-name
+```
 
-## 💻 Code Style
+Recommended branch prefixes: `feat/`, `fix/`, `docs/`, `refactor/`, `perf/`, `test/`, `chore/`.
 
-* Follow consistent **naming conventions** (`camelCase` for variables, `PascalCase` for classes, etc.).
-* Write **clear, descriptive commit messages**.
-* Include **comments** where logic is complex.
-* Keep functions and files **small and focused**.
-* Run **linters/formatters** if available (e.g., ESLint, Prettier).
+### 3. Implement & Verify
 
----
+- Keep changes focused on a single issue or logical improvement.
+- Add or update unit/integration tests for behavioral changes.
+- Update relevant documentation (`README.md`, docstrings, configuration examples) when behavior or public APIs change.
+- Run the repository's test suite, linter, and formatter locally before committing.
+- Never commit secrets, API keys, `.env` files, large binary artifacts, or unrelated editor configs.
 
-## 🐛 Reporting Issues
+### 4. Commit Using Conventional Commits
 
-* Use the **issue templates** provided in `.github/ISSUE_TEMPLATE/`.
-* Clearly describe the problem: steps to reproduce, expected vs actual behavior.
-* Include screenshots, logs, or sample code when relevant.
+We follow [Conventional Commits](https://www.conventionalcommits.org/) for clean, readable project history:
 
----
+```bash
+git commit -m "feat: add validation for configuration schema"
+```
 
-## 🔀 Pull Requests
+Common types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`.
 
-* Reference related issues in the PR description (`Fixes #123`, `Closes #456`).
-* Ensure **all tests pass** before submitting.
-* Add or update **tests** if your changes introduce new logic.
-* Keep PRs **focused and small**; large PRs are harder to review.
-* Be respectful and constructive during code reviews.
+### 5. Open a Pull Request
 
----
+Push your branch to your fork and open a Pull Request against `main`:
 
-## ✅ Getting Help
+```bash
+git push origin feat/your-feature-name
+```
 
-* Check [existing issues](../../issues) before opening a new one.
-* Start a [discussion](../../discussions) for questions or ideas.
-* Reach out to maintainers if unsure about contribution scope.
+- Complete the Pull Request template with a clear summary, test verification, and linked issues (`Closes #123`, `Fixes #456`).
+- Open a **Draft PR** early if you would like architectural feedback before finishing.
+- Respond constructively during code review and avoid force-pushing after review has started unless requested.
 
 ---
 
-## 🙏 Thank You
+## Code Style & Quality Standards
 
-Your contributions make this project better for everyone.
-We appreciate your time, effort, and ideas! 🚀
+- **Match Project Conventions:** Follow the formatting, architecture, and naming conventions already established in the repository.
+- **Python:** Follow [PEP 8](https://peps.python.org/pep-0008/), prefer type hints for public functions, and run configured tools (such as `ruff`, `black`, or `pytest`) when present. For Jupyter notebooks (`.ipynb`), clear transient cell outputs unless outputs are intentionally documented.
+- **JavaScript / TypeScript:** Follow the project's ESLint/Prettier setup if configured, and remove temporary `console.log` or `debugger` statements.
+- **Documentation:** Keep Markdown clean, verify relative links and commands, and test code snippets.
+
+---
+
+## Reporting Bugs & Requesting Features
+
+1. Search existing issues and discussions first to avoid duplicates.
+2. Use the issue templates in `.github/ISSUE_TEMPLATE/` (or `ISSUE_TEMPLATE/`) and include reproduction steps, expected vs. actual behavior, logs, and environment details.
+3. **Security Vulnerabilities:** Do **not** open a public issue or PR. Follow our [Security Policy](SECURITY.md) for private disclosure.
+
+---
+
+## Licensing & Help
+
+- All contributions are licensed under the respective repository's `LICENSE` file.
+- For general questions, usage help, or design discussions, use **GitHub Discussions** (where enabled) or check the repository's `README.md`.
+
+Thank you for helping make these projects better!

@@ -1,45 +1,23 @@
-# -------------------------------------------------------------------
+# ------------------------------------------------------------------------------
 # CODEOWNERS
-# This file defines who is responsible (reviewers/approvers) for code
-# in different parts of the repository.
-#
-# Format:
-#   <pattern> <owner(s)>
-#
-# Notes:
-# - Owners can be individuals (@username) or teams (@org/team-name).
-# - Multiple owners can be assigned by listing them space-separated.
-# - The last matching pattern takes precedence.
-# -------------------------------------------------------------------
+# Defines default reviewers and owners for files in this repository.
+# Rules are evaluated top-to-bottom; the last matching pattern takes precedence.
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+# ------------------------------------------------------------------------------
 
-# 🔹 Default: all files in the repo
-* @lovnishverma
+# Default owner for all files in the repository
+*                       @lovnishverma
 
-# 🔹 JavaScript / Frontend code
-# All .js and .ts files
-*.js    @lovnishverma
-*.ts    @lovnishverma
-/frontend/ @lovnishverma
+# Repository governance, community health, and CI/CD automation
+/.github/               @lovnishverma
+/.github/workflows/     @lovnishverma
+/ISSUE_TEMPLATE/        @lovnishverma
 
-# 🔹 Backend code
-/backend/ @lovnishverma
+# Documentation and notebooks
+*.md                    @lovnishverma
+*.ipynb                 @lovnishverma
 
-# 🔹 Configuration & CI/CD
-/.github/ @lovnishverma
-/.gitlab/ @lovnishverma
-Dockerfile @lovnishverma
-docker-compose.yml @lovnishverma
-
-# 🔹 Documentation
-/docs/   @lovnishverma
-*.md     @lovnishverma
-
-# 🔹 Tests
-/tests/  @lovnishverma
-
-# -------------------------------------------------------------------
-# I will add collaborators/teams later:
-# /frontend/ @your-org/frontend-team
-# /backend/  @your-org/backend-team
-# *.md       @tech-writer
-# -------------------------------------------------------------------
+# Example path overrides for multi-maintainer project repositories:
+# /frontend/            @org/frontend-team
+# /backend/             @org/backend-team
+# /docs/                @org/docs-team

@@ -1,209 +1,116 @@
-# 🔒 Security Policy
+# Security Policy
 
-## 🛡️ Supported Versions
+## Supported Versions
 
-We actively support security updates for the following versions:
+Unless a repository specifies its own `SECURITY.md` or version support matrix, security updates are provided for:
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 2.x.x   | ✅ Fully supported |
-| 1.9.x   | ✅ Security fixes only |
-| 1.8.x   | ✅ Security fixes only |
-| < 1.8   | ❌ No longer supported |
+| Version / Branch        | Supported |
+| ----------------------- | --------- |
+| Latest release          | Yes       |
+| Default branch (`main`) | Yes       |
+| Older releases          | No        |
 
-> **Note**: We recommend always using the latest stable version for the best security posture.
+We recommend staying on the latest release and keeping dependencies current.
 
 ---
 
-## 🚨 Reporting a Security Vulnerability
+## Reporting a Security Vulnerability
 
-### 🔐 Private Disclosure
-**Please DO NOT open a public GitHub issue for security vulnerabilities.**
+**Please do not open a public GitHub issue, pull request, or discussion for security vulnerabilities.**
 
-Security vulnerabilities should be reported privately to ensure they can be addressed before being publicly disclosed.
+Publicly disclosing an unpatched vulnerability puts users at risk. Please report suspected vulnerabilities privately through one of the channels below:
 
-### 📧 How to Report
+1. **GitHub Private Vulnerability Reporting (Preferred):** If enabled on the repository, navigate to the repository's **Security** tab → **Advisories** → **Report a vulnerability**.
+2. **Email:** Send an encrypted or plain report to [princelv84@gmail.com](mailto:princelv84@gmail.com) with the subject line `[SECURITY] <repository-name>: <brief summary>`.
 
-**Primary Contact**: [princelv84@gmail.com](mailto:princelv84@gmail.com)
+### What to Include
 
-**Alternative Methods**:
-- GitHub Security Advisories: [Create a private security advisory](https://github.com/lovnishverma/REPO_NAME/security/advisories/new)
-- Encrypted Email: [PGP Key](#pgp-key) (if available)
+To help us reproduce, triage, and remediate the issue efficiently, please include:
 
-### 📋 What to Include
+- **Classification & Severity:** Vulnerability type (e.g., XSS, SQLi, auth bypass, SSRF, RCE, vulnerable dependency) and estimated severity.
+- **Affected Scope:** Repository name, affected version/tag or commit SHA, and relevant files, endpoints, or configurations.
+- **Reproduction Steps:** Clear, step-by-step instructions or a minimal proof of concept (PoC).
+- **Impact Assessment:** What an attacker could achieve under realistic conditions.
+- **Suggested Remediation (Optional):** Recommended patch or mitigation steps.
 
-When reporting a vulnerability, please include:
+<details>
+<summary>Optional Email Report Template</summary>
 
-1. **🎯 Vulnerability Type**
-   - Classification (e.g., XSS, SQL Injection, RCE)
-   - CVSS score estimate (if known)
+```markdown
+Subject: [SECURITY] <repository-name>: Brief description
 
-2. **📍 Affected Components**
-   - Specific files, functions, or endpoints
-   - Version(s) affected
-   - Platform/environment details
+**Vulnerability Type:**
+**Severity:** Critical / High / Medium / Low
+**Affected Version / Commit:**
+**Environment:**
 
-3. **🔍 Detailed Description**
-   - Step-by-step reproduction instructions
-   - Proof of concept (PoC) code or screenshots
-   - Potential impact assessment
+**Summary & Impact:**
 
-4. **💡 Suggested Fix** (optional)
-   - Proposed solution or mitigation
-   - References to best practices
+**Steps to Reproduce:**
+1.
+2.
+3.
 
-### 📝 Report Template
+**Proof of Concept:**
 
-```
-Subject: [SECURITY] Brief description of vulnerability
-
-**Vulnerability Type**: 
-**Severity**: Critical/High/Medium/Low
-**Affected Version(s)**: 
-**Environment**: 
-
-**Description**:
-[Detailed description]
-
-**Steps to Reproduce**:
-1. 
-2. 
-3. 
-
-**Expected vs Actual Behavior**:
-- Expected: 
-- Actual: 
-
-**Impact**:
-[Describe potential impact]
-
-**Proof of Concept**:
-[Code, screenshots, or video demonstration]
-
-**Suggested Mitigation**:
-[If you have suggestions]
-
-**Additional Context**:
-[Any other relevant information]
+**Suggested Mitigation (Optional):**
 ```
 
----
-
-## ⏱️ Response Timeline
-
-| Stage | Timeline | Description |
-|-------|----------|-------------|
-| **Initial Response** | ≤ 48 hours | Acknowledgment of report receipt |
-| **Triage** | ≤ 72 hours | Initial assessment and severity classification |
-| **Investigation** | 1-2 weeks | Detailed analysis and reproduction |
-| **Fix Development** | 2-4 weeks | Patch development and testing |
-| **Disclosure** | 30-90 days | Coordinated public disclosure |
-
-> **Note**: Timeline may vary based on complexity and severity. Critical vulnerabilities receive expedited handling.
+</details>
 
 ---
 
-## 🎯 Vulnerability Scope
+## Response & Disclosure Timeline
 
-### ✅ In Scope
-- Authentication and authorization flaws
-- Data validation and injection vulnerabilities
-- Cryptographic weaknesses
-- Business logic errors with security impact
-- Dependencies with known vulnerabilities
-- Configuration and deployment security issues
+We strive to handle every good-faith report promptly and transparently:
 
-### ❌ Out of Scope
-- Social engineering attacks
-- Physical security issues
-- Third-party service vulnerabilities (unless directly integrated)
-- Issues requiring extensive user interaction or unlikely scenarios
-- Vulnerabilities in unsupported versions
-- Issues requiring root/admin access to exploit
+| Stage | Target Timeline | Description |
+| ----- | --------------- | ----------- |
+| **Acknowledgment** | Within 72 hours | Confirm receipt of the report |
+| **Triage** | Within 5 business days | Validate reproducibility and assess severity |
+| **Remediation** | 1–4 weeks (severity-dependent) | Develop, test, and release a fix |
+| **Coordinated Disclosure** | Up to 90 days | Publish advisory after a fix is released |
+
+Critical vulnerabilities receive expedited priority. We coordinate disclosure timing with researchers and issue GitHub Security Advisories (and CVE requests where applicable) once a patch is available.
 
 ---
 
-## 🏆 Recognition
+## Scope
 
-### 🙏 Hall of Fame
-We maintain a list of security researchers who have responsibly disclosed vulnerabilities:
+### In Scope
+- Authentication, authorization, and access-control bypasses
+- Injection vulnerabilities (SQLi, XSS, command injection, template injection, SSRF, path traversal)
+- Sensitive data exposure, hardcoded secrets, or cryptographic weaknesses
+- Remote code execution (RCE) and privilege escalation
+- Exploitable vulnerabilities in direct dependencies or insecure default configurations
 
-<!-- Will be updated as reports are received -->
-*No reports received yet - be the first!*
-
-### 💫 Recognition Options
-- Public acknowledgment in release notes
-- Addition to our security researchers list
-- LinkedIn recommendation (upon request)
-- Swag/merchandise (where applicable)
-
-> **Note**: We currently don't offer monetary rewards but deeply appreciate responsible disclosure.
-
----
-
-## 🛠️ Security Best Practices
-
-### For Contributors
-- **Code Review**: All code changes require review before merging
-- **Dependency Scanning**: Regular updates and vulnerability scanning
-- **Static Analysis**: Automated security testing in CI/CD
-- **Secrets Management**: Never commit sensitive data
-
-### For Users
-- **Keep Updated**: Always use the latest supported version
-- **Secure Configuration**: Follow our security configuration guide
-- **Report Issues**: Report any suspicious behavior immediately
-- **Monitor Advisories**: Subscribe to security updates
+### Out of Scope
+- Volumetric denial-of-service (DoS) or spam/rate-limiting issues without demonstrated security impact
+- Social engineering, phishing, or physical attacks
+- Vulnerabilities exclusively in third-party platforms outside our control
+- Self-XSS, theoretical issues, or automated scanner reports without a reproducible proof of concept
+- Issues requiring already-compromised administrative or host-level access
 
 ---
 
-## 📚 Security Resources
+## Safe Harbor & Recognition
 
-### 🔗 Helpful Links
-- [OWASP Top 10](https://owasp.org/www-project-top-ten/)
-- [GitHub Security Best Practices](https://docs.github.com/en/code-security)
-- [Conventional Commits](https://www.conventionalcommits.org/)
+When conducting security research in good faith—avoiding privacy violations, service disruption, data destruction, and premature public disclosure—we commit to:
 
-### 📖 Internal Documentation
-- Security Configuration Guide (link to your docs)
-- Deployment Security Checklist (link to your docs)
-- Incident Response Plan (internal)
+- Investigating all legitimate reports and keeping you informed throughout remediation.
+- Not pursuing legal action for good-faith security research aligned with this policy.
+- Crediting you in the published security advisory or release notes (unless you prefer to remain anonymous).
+
+*Note: Monetary bug bounties are not currently offered.*
 
 ---
 
-## 🔑 PGP Key
-<!-- Include your PGP public key if you use encrypted communication -->
-```
------BEGIN PGP PUBLIC KEY BLOCK-----
-[Your PGP public key here if available]
------END PGP PUBLIC KEY BLOCK-----
-```
+## Security Hygiene for Contributors
+
+- Never commit API keys, tokens, credentials, private keys, or `.env` files.
+- Keep dependencies updated and review Dependabot or security alerts promptly.
+- Validate and sanitize all untrusted inputs and apply least-privilege permissions in workflows and code.
 
 ---
 
-## ⚖️ Legal Notice
-
-By reporting a security vulnerability, you agree to:
-- Act in good faith and avoid privacy violations or data destruction
-- Not disclose the vulnerability publicly until we've had a chance to address it
-- Not exploit the vulnerability beyond demonstrating the issue
-- Comply with all applicable laws and regulations
-
-We commit to:
-- Investigate all legitimate reports
-- Keep you informed throughout the process
-- Credit you appropriately (unless you prefer to remain anonymous)
-- Not pursue legal action for good faith security research
-
----
-
-## 📞 Emergency Contact
-
-For **critical security issues** requiring immediate attention:
-- **Email**: [princelv84@gmail.com](mailto:princelv84@gmail.com) (Subject: URGENT SECURITY)
-- **Expected Response**: Within 24 hours
-
----
-
-*Last Updated: December 2025*
-*Next Review: December 2026*
+*Last Updated: December 2026*

@@ -1,35 +1,8 @@
-# These are supported funding model platforms
+# Funding options displayed via the "Sponsor" button on GitHub repositories.
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository
 
-# GitHub Sponsors
 github: lovnishverma
 
-# Patreon
-# patreon: lovnishverma
-
-# Open Collective
-# open_collective: lovnishverma
-
-# Ko-fi
-# ko_fi: lovnishverma
-
-# Tidelift
-# tidelift: npm/package-name
-
-# Community Bridge
-# community_bridge: project-name
-
-# Liberapay
-# liberapay: lovnishverma
-
-# IssueHunt
-# issuehunt: lovnishverma
-
-# LFX Crowdfunding
-# lfx_crowdfunding: project-name
-
-# Custom funding URLs
-custom: 
+custom:
   - "https://buymeacoffee.com/lovnishverma"
   - "https://www.paypal.com/paypalme/princelv"
-  # - "https://razorpay.me/@lovnishverma"
-  # - "https://upi.pay/lovnishverma@paytm"
